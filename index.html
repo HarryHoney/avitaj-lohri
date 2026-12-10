@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Avitaj Singh’s First Lohri — 8 January 2027</title>
+  <meta name="description" content="Dr. Navreet Singh & Dr. Navneet warmly invite you to celebrate Avitaj Singh’s First Lohri (Ambreen’s little brother) on Friday, 8 January 2027, 6:00 PM onwards at Ureka Resort, Faridkot." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Gurmukhi:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon-deep: #3c0510;
+      --maroon: #5a0a17;
+      --maroon-mid: #430611;
+      --maroon-glow: #86172b;
+      --gold: #e3b86a;
+      --gold-soft: rgba(227, 184, 106, 0.38);
+      --gold-faint: rgba(227, 184, 106, 0.18);
+      --cream: #f8e7cc;
+      --ivory: #fbefe3;
+      --rose-taupe: #ddb7ab;
+      --crimson-ink: #6b0e1c;
+      --ink-dark: #2b1b1e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--maroon-deep);
+      color: var(--ivory);
+      font-family: 'EB Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 25%, var(--maroon-glow) 0%, var(--maroon) 48%, var(--maroon-deep) 100%);
+      color: var(--ivory);
+    }
+
+    body.is-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Subtle gold inset frame */
+    .gold-frame {
+      position: fixed;
+      inset: 14px;
+      border: 1px solid var(--gold-soft);
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* ========================
+       SPLASH / LOHRI FIRE STAGE
+       ======================== */
+    .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, var(--maroon-glow) 0%, var(--maroon) 52%, var(--maroon-deep) 100%);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+      overflow: hidden;
+    }
+
+    .stage.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      max-width: 460px;
+      width: 100%;
+    }
+
+    .intro-text {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .stage.opening .intro-text {
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .splash-title {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(42px, 10vw, 58px);
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1.1;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .mono-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mono-rule {
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    .mono {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      color: var(--ivory);
+    }
+
+    .mono span {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 19px;
+      color: var(--gold);
+      letter-spacing: 0;
+      margin: 0 4px;
+    }
+
+    .mono-date {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: rgba(251, 239, 227, 0.72);
+    }
+
+    .fire-btn {
+      position: relative;
+      width: min(290px, 74vw);
+      height: min(290px, 74vw);
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 8px;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.35s ease;
+    }
+
+    .fire-btn:hover { transform: scale(1.03); }
+    .fire-btn:active { transform: scale(0.98); }
+
+    .fire-halo {
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 173, 72, 0.28) 0%, rgba(227, 184, 106, 0.08) 45%, transparent 72%);
+      filter: blur(8px);
+      animation: fireGlow 2.8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes fireGlow {
+      0% { transform: scale(0.94); opacity: 0.7; }
+      100% { transform: scale(1.08); opacity: 1; }
+    }
+
+    #lohriFire {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      z-index: 2;
+      transition: transform 1.2s cubic-bezier(0.55, 0, 0.25, 1), opacity 1.1s ease;
+    }
+
+    .stage.opening #lohriFire { transform: scale(1.18); }
+    .stage.converged #lohriFire { transform: scale(2.4); opacity: 0; }
+
+    .tap-prompt {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 0.34em;
+      color: var(--gold);
+      text-transform: uppercase;
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.32; }
+      50% { opacity: 0.96; }
+    }
+
+    #inwardFlames {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 55;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    #inwardFlames.active { opacity: 1; }
+
+    /* ========================
+       PAGE 1: HERO REVEAL
+       ======================== */
+    .scene-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--maroon-deep);
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: circle(0% at 50% 50%);
+      transition: clip-path 1.75s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .scene.revealed {
+      clip-path: circle(155% at 50% 50%);
+    }
+
+    .scene-bg-blur {
+      position: absolute;
+      inset: -6%;
+      background-image: url('assets/lohri-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(26px) brightness(0.55) saturate(1.15);
+      transform: scale(1.08);
+      z-index: 0;
+    }
+
+    .scene-card {
+      position: relative;
+      height: 100%;
+      width: min(100vw, calc(100vh * 0.6667));
+      max-width: 100%;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.65);
+      z-index: 1;
+    }
+
+    @media (max-width: 760px) {
+      .scene-card { width: 100vw; }
+    }
+
+    .scene-zoom {
+      width: 100%;
+      height: 100%;
+      background-image: url('assets/lohri-hero.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      transform: scale(1.15);
+      transition: transform 6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scene.revealed .scene-zoom {
+      transform: scale(1);
+      animation: kenBurns 26s ease-in-out 6s infinite alternate;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.05) translateY(-1.5%); }
+    }
+
+    .scene-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 42% at 50% 18%, rgba(251, 239, 227, 0.78) 0%, rgba(248, 231, 204, 0.28) 55%, transparent 80%),
+        radial-gradient(circle at 50% 76%, rgba(255, 165, 62, 0.24) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 2;
+      animation: sunPulse 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sunPulse {
+      0% { opacity: 0.85; }
+      100% { opacity: 1; }
+    }
+
+    .scene-bottom-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 110px;
+      background: linear-gradient(to bottom, transparent, #0e1b2c);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: clamp(34px, 6.5vh, 72px);
+      left: 0;
+      right: 0;
+      z-index: 4;
+      text-align: center;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow,
+    .hero-names,
+    .hero-rel,
+    .hero-date,
+    .hero-venue {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.1s ease, transform 1.1s ease;
+    }
+
+    .scene.text-in .hero-eyebrow { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+    .scene.text-in .hero-names { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
+    .scene.text-in .hero-rel { opacity: 1; transform: translateY(0); transition-delay: 0.55s; }
+    .scene.text-in .hero-date { opacity: 1; transform: translateY(0); transition-delay: 0.8s; }
+    .scene.text-in .hero-venue { opacity: 1; transform: translateY(0); transition-delay: 1.05s; }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      color: var(--crimson-ink);
+      margin-bottom: 4px;
+      text-shadow: 0 1px 10px rgba(251, 239, 227, 0.95);
+    }
+
+    .hero-names {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(42px, 9vw, 64px);
+      line-height: 1.0;
+      color: var(--crimson-ink);
+      text-shadow: 0 2px 18px rgba(251, 239, 227, 0.95), 0 0 32px rgba(251, 239, 227, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .hero-names .sub-script {
+      display: block;
+      font-size: 0.76em;
+      margin-top: 2px;
+    }
+
+    .hero-rel {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: clamp(15px, 3vw, 18px);
+      color: var(--crimson-ink);
+      margin-bottom: 8px;
+      text-shadow: 0 1px 10px rgba(251, 239, 227, 0.95);
+    }
+
+    .hero-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(11px, 2.5vw, 13px);
+      letter-spacing: 0.28em;
+      color: var(--ink-dark);
+      text-shadow: 0 1px 10px rgba(251, 239, 227, 0.95);
+    }
+
+    .hero-date::before,
+    .hero-date::after {
+      content: '';
+      width: 26px;
+      height: 1px;
+      background: rgba(107, 14, 28, 0.5);
+    }
+
+    .hero-venue {
+      margin-top: 5px;
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: rgba(43, 27, 30, 0.88);
+      text-transform: uppercase;
+      text-shadow: 0 1px 10px rgba(251, 239, 227, 0.95);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    .scene.text-in .scroll-hint { opacity: 0.9; transition-delay: 1.4s; }
+    .scroll-hint.hidden { opacity: 0 !important; }
+
+    .scroll-hint span {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 0.34em;
+      color: var(--cream);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 22px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollDrop 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollDrop {
+      0% { transform: scaleY(0.3); transform-origin: top; opacity: 0.3; }
+      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(0.3); transform-origin: bottom; opacity: 0.3; }
+    }
+
+    #petals {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    #petals.active { opacity: 1; }
+
+    /* ========================
+       PAGE 2: COMPACT INVITE CARD
+       ======================== */
+    .page-two {
+      position: relative;
+      min-height: 100vh;
+      padding: 64px 24px 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(227, 184, 106, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(255, 157, 59, 0.12) 0%, transparent 50%),
+        linear-gradient(180deg, #0e1b2c 0%, #152840 52%, #0b1522 100%);
+    }
+
+    .card-panel {
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      padding: 36px 26px;
+      border: 1px solid rgba(227, 184, 106, 0.28);
+      background: linear-gradient(160deg, rgba(21, 40, 64, 0.78), rgba(11, 21, 34, 0.9));
+      border-radius: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gurmukhi-ik {
+      font-family: 'Noto Serif Gurmukhi', serif;
+      font-size: 19px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .gurmukhi-verse {
+      font-family: 'Noto Serif Gurmukhi', serif;
+      font-size: clamp(15px, 3.4vw, 18px);
+      line-height: 1.7;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .verse-trans {
+      font-style: italic;
+      font-size: 14px;
+      color: #c8d2de;
+      margin-bottom: 20px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px auto;
+      max-width: 260px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    .hosts-label {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .hosts-names {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(15px, 3.5vw, 19px);
+      letter-spacing: 0.14em;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .invite-lead {
+      font-size: 16px;
+      line-height: 1.55;
+      color: #d3dde8;
+      max-width: 460px;
+      margin: 0 auto 14px;
+    }
+
+    .spotlight-name {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(44px, 10vw, 62px);
+      color: var(--gold);
+      line-height: 1.05;
+    }
+
+    .spotlight-rel {
+      font-style: italic;
+      font-size: 16px;
+      color: var(--cream);
+      margin-bottom: 18px;
+    }
+
+    /* Date Badge */
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin: 4px auto 12px;
+    }
+
+    .date-side {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      border-top: 1px solid var(--gold-soft);
+      border-bottom: 1px solid var(--gold-soft);
+      padding: 5px 10px;
+    }
+
+    .date-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--cream);
+      background: radial-gradient(circle, rgba(227, 184, 106, 0.2), transparent 70%);
+    }
+
+    .venue-highlight {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--ivory);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .venue-time {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(58px, 92px));
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 24px;
+    }
+
+    .cd-box {
+      border: 1px solid var(--gold-soft);
+      background: rgba(11, 21, 34, 0.65);
+      padding: 10px 6px;
+      border-radius: 4px;
+    }
+
+    .cd-num {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(20px, 4.5vw, 26px);
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    .cd-unit {
+      font-family: 'Cinzel', serif;
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .cta-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: #0e1b2c;
+      border: 1px solid var(--cream);
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .cta-solid:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .cta-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(227, 184, 106, 0.08);
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .cta-outline:hover {
+      background: var(--gold);
+      color: #0e1b2c;
+    }
+
+    .sig-line {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 34px;
+      color: var(--ivory);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .beat-heart {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.58em;
+      animation: beat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      45% { transform: scale(1); }
+      65% { transform: scale(1.14); }
+    }
+
+    .tiny-foot {
+      margin-top: 6px;
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 0.26em;
+      color: rgba(221, 183, 171, 0.65);
+    }
+
+    /* Fixed Bottom Corner Controls */
+    .corner-btn {
+      position: fixed;
+      bottom: 22px;
+      z-index: 65;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(60, 5, 16, 0.8);
+      backdrop-filter: blur(8px);
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .corner-btn.visible { opacity: 1; pointer-events: auto; }
+    .corner-btn:hover { background: var(--gold); color: var(--maroon-deep); }
+
+    #musicBtn { left: 22px; }
+    #replayBtn { right: 22px; }
+  </style>
+</head>
+<body class="is-locked">
+
+  <div class="gold-frame" aria-hidden="true"></div>
+
+  <!-- SPLASH STAGE WITH INTERACTIVE LOHRI FIRE -->
+  <div class="stage" id="stage">
+    <div class="intro">
+      <div class="intro-text">
+        <p class="eyebrow">Save the Date</p>
+        <h1 class="splash-title">Lohri Invitation</h1>
+        <div class="mono-wrap">
+          <div class="mono-rule"></div>
+          <div class="mono">Avitaj <span>&amp;</span> First Lohri</div>
+          <div class="mono-date">08 · 01 · 2027</div>
+          <div class="mono-rule"></div>
+        </div>
+      </div>
+
+      <button class="fire-btn" id="openBtn" aria-label="Tap the Lohri fire to open the invitation">
+        <div class="fire-halo"></div>
+        <canvas id="lohriFire"></canvas>
+      </button>
+
+      <div class="intro-text">
+        <p class="tap-prompt">Tap the Fire</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INWARD FLAMES CONVERGENCE CANVAS -->
+  <canvas id="inwardFlames" aria-hidden="true"></canvas>
+
+  <!-- FLOATING EMBERS & PETALS -->
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <!-- PAGE 1: REVEALED HERO SCENE -->
+  <div class="scene-wrap">
+    <section class="scene" id="scene">
+      <div class="scene-bg-blur" aria-hidden="true"></div>
+      <div class="scene-card">
+        <div class="scene-zoom"></div>
+        <div class="scene-glow" aria-hidden="true"></div>
+        <div class="scene-bottom-fade" aria-hidden="true"></div>
+
+        <div class="hero-overlay">
+          <p class="hero-eyebrow">First Lohri Celebration</p>
+          <h2 class="hero-names">
+            Avitaj Singh’s
+            <span class="sub-script">First Lohri</span>
+          </h2>
+          <p class="hero-rel">Ambreen’s little brother</p>
+          <div class="hero-date">08 · 01 · 2027</div>
+          <p class="hero-venue">Ureka Resort, Faridkot · 6:00 PM Onwards</p>
+        </div>
+
+        <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+          <span>Scroll</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: COMPACT INVITATION DETAILS -->
+    <section class="page-two">
+      <div class="card-panel">
+        <div class="rv">
+          <p class="gurmukhi-ik">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ</p>
+          <p class="gurmukhi-verse">ਲੱਖ ਖੁਸ਼ੀਆਂ ਪਾਤਸ਼ਾਹੀਆਂ ਜੇ ਸਤਿਗੁਰੁ ਨਦਰਿ ਕਰੇਇ ॥</p>
+          <p class="verse-trans">“Hundreds of thousands of joys abound when the True Guru bestows His grace.”</p>
+        </div>
+
+        <div class="divider rv" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+            <path d="M18 4C18 4 23 11 23 16C23 19.5 20.8 22 18 22C15.2 22 13 19.5 13 16C13 11 18 4 18 4Z" stroke="#e3b86a" stroke-width="1.3"/>
+            <path d="M18 11C18 11 20.5 14.5 20.5 17C20.5 18.8 19.4 20 18 20C16.6 20 15.5 18.8 15.5 17C15.5 14.5 18 11 18 11Z" fill="#e3b86a" fill-opacity="0.35"/>
+            <path d="M9 27L27 23M9 23L27 27" stroke="#e3b86a" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="rv">
+          <p class="hosts-label">With Warm Love From</p>
+          <p class="hosts-names">Dr. Navreet Singh &amp; Dr. Navneet</p>
+          <p class="invite-lead">
+            Cordially invite you to join the bonfire, dhol &amp; festive dinner celebrating
+          </p>
+          <div class="spotlight-name">Avitaj Singh’s First Lohri</div>
+          <p class="spotlight-rel">Ambreen’s little brother</p>
+        </div>
+
+        <div class="rv">
+          <div class="date-badge">
+            <span class="date-side">FRIDAY</span>
+            <span class="date-circle">08</span>
+            <span class="date-side">JANUARY 2027</span>
+          </div>
+          <p class="venue-highlight">Ureka Resort, Faridkot</p>
+          <p class="venue-time">6:00 PM Onwards</p>
+        </div>
+
+        <div class="rv">
+          <div class="countdown" id="countdown">
+            <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-unit">Days</div></div>
+            <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-unit">Hours</div></div>
+            <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-unit">Minutes</div></div>
+            <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-unit">Seconds</div></div>
+          </div>
+
+          <div class="cta-group">
+            <a class="cta-solid" href="https://www.google.com/maps/search/?api=1&query=Ureka+Resort+Faridkot" target="_blank" rel="noopener">
+              View Location
+            </a>
+            <button class="cta-outline save-cal-btn" type="button">
+              Save to Calendar
+            </button>
+          </div>
+
+          <div class="sig-line">
+            Avitaj Singh <span class="beat-heart" aria-hidden="true">♥</span>
+          </div>
+          <p class="tiny-foot">08 · 01 · 2027 · UREKA RESORT, FARIDKOT</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FIXED CORNER CONTROLS -->
+  <button class="corner-btn" id="musicBtn" type="button">Pause</button>
+  <button class="corner-btn" id="replayBtn" type="button">Replay</button>
+
+  <script>
+    (() => {
+      const stage = document.getElementById('stage');
+      const openBtn = document.getElementById('openBtn');
+      const scene = document.getElementById('scene');
+      const fireCanvas = document.getElementById('lohriFire');
+      const inwardCanvas = document.getElementById('inwardFlames');
+      const petalsCanvas = document.getElementById('petals');
+      const scrollHint = document.getElementById('scrollHint');
+      const musicBtn = document.getElementById('musicBtn');
+      const replayBtn = document.getElementById('replayBtn');
+
+      let isOpening = false;
+      let isOpened = false;
+
+      /* ==========================================
+         1. LOHRI BONFIRE CANVAS (SPLASH SCREEN)
+         ========================================== */
+      const fCtx = fireCanvas.getContext('2d');
+      let fW = 0, fH = 0, fDpr = 1;
+      const fireSparks = [];
+      let fireIntensity = 1;
+
+      function resizeFireCanvas() {
+        const rect = openBtn.getBoundingClientRect();
+        fDpr = Math.min(window.devicePixelRatio || 1, 2);
+        fW = rect.width || 280;
+        fH = rect.height || 280;
+        fireCanvas.width = fW * fDpr;
+        fireCanvas.height = fH * fDpr;
+        fCtx.setTransform(fDpr, 0, 0, fDpr, 0, 0);
+      }
+      resizeFireCanvas();
+      window.addEventListener('resize', resizeFireCanvas);
+
+      for (let i = 0; i < 28; i++) {
+        fireSparks.push({
+          x: 0.5 + (Math.random() - 0.5) * 0.22,
+          y: 0.65 - Math.random() * 0.45,
+          vx: (Math.random() - 0.5) * 0.0018,
+          vy: -(0.002 + Math.random() * 0.0035),
+          r: 1 + Math.random() * 2.2,
+          alpha: Math.random()
+        });
+      }
+
+      function drawFlameTongue(ctx, cx, baseY, width, height, sway, colorTop, colorBot) {
+        const grad = ctx.createLinearGradient(cx, baseY - height, cx, baseY);
+        grad.addColorStop(0, colorTop);
+        grad.addColorStop(1, colorBot);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(cx - width * 0.5, baseY);
+        ctx.bezierCurveTo(
+          cx - width * 0.62, baseY - height * 0.35,
+          cx - width * 0.15 + sway, baseY - height * 0.72,
+          cx + sway * 1.4, baseY - height
+        );
+        ctx.bezierCurveTo(
+          cx + width * 0.25 + sway, baseY - height * 0.68,
+          cx + width * 0.62, baseY - height * 0.32,
+          cx + width * 0.5, baseY
+        );
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function renderFire(t) {
+        if (!isOpened || isOpening) {
+          fCtx.clearRect(0, 0, fW, fH);
+          const cx = fW * 0.5;
+          const baseY = fH * 0.74;
+          const time = t * 0.003;
+          const boost = fireIntensity;
+
+          const glow = fCtx.createRadialGradient(cx, baseY - 14, 6, cx, baseY - 14, fW * 0.42);
+          glow.addColorStop(0, `rgba(255, 190, 80, ${0.42 * boost})`);
+          glow.addColorStop(0.55, `rgba(227, 110, 35, ${0.16 * boost})`);
+          glow.addColorStop(1, 'rgba(60, 5, 16, 0)');
+          fCtx.fillStyle = glow;
+          fCtx.fillRect(0, 0, fW, fH);
+
+          fCtx.save();
+          fCtx.translate(cx, baseY + 8);
+          for (const angle of [-0.28, 0.28, 0.04]) {
+            fCtx.save();
+            fCtx.rotate(angle);
+            const logGrad = fCtx.createLinearGradient(-fW * 0.2, 0, fW * 0.2, 0);
+            logGrad.addColorStop(0, '#2c0b09');
+            logGrad.addColorStop(0.5, '#591b11');
+            logGrad.addColorStop(1, '#2c0b09');
+            fCtx.fillStyle = logGrad;
+            fCtx.beginPath();
+            fCtx.roundRect(-fW * 0.21, -6, fW * 0.42, 12, 6);
+            fCtx.fill();
+            fCtx.strokeStyle = 'rgba(255, 150, 55, 0.65)';
+            fCtx.lineWidth = 1.2;
+            fCtx.beginPath();
+            fCtx.moveTo(-fW * 0.1, -5);
+            fCtx.lineTo(fW * 0.1, -5);
+            fCtx.stroke();
+            fCtx.restore();
+          }
+          fCtx.restore();
+
+          const s1 = Math.sin(time * 1.7) * 9;
+          const s2 = Math.cos(time * 2.1) * 8;
+          const s3 = Math.sin(time * 2.6 + 1) * 6;
+
+          drawFlameTongue(fCtx, cx - fW * 0.09, baseY, fW * 0.18 * boost, fH * 0.31 * boost, s2 - 6, 'rgba(255, 110, 30, 0.1)', 'rgba(210, 45, 25, 0.9)');
+          drawFlameTongue(fCtx, cx + fW * 0.09, baseY, fW * 0.18 * boost, fH * 0.30 * boost, s3 + 6, 'rgba(255, 110, 30, 0.1)', 'rgba(210, 45, 25, 0.9)');
+          drawFlameTongue(fCtx, cx, baseY + 2, fW * 0.30 * boost, fH * 0.44 * boost, s1, 'rgba(255, 160, 40, 0.18)', 'rgba(235, 78, 24, 0.95)');
+          drawFlameTongue(fCtx, cx, baseY + 2, fW * 0.20 * boost, fH * 0.33 * boost, s2 * 0.8, 'rgba(255, 228, 125, 0.4)', 'rgba(255, 165, 45, 0.98)');
+          drawFlameTongue(fCtx, cx, baseY + 3, fW * 0.11 * boost, fH * 0.20 * boost, s3 * 0.5, 'rgba(255, 252, 225, 0.85)', 'rgba(255, 215, 110, 0.98)');
+
+          for (const sp of fireSparks) {
+            sp.x += sp.vx + Math.sin(time + sp.y * 12) * 0.0008;
+            sp.y += sp.vy * boost;
+            sp.alpha -= 0.009;
+            if (sp.y < 0.12 || sp.alpha <= 0) {
+              sp.x = 0.5 + (Math.random() - 0.5) * 0.2;
+              sp.y = 0.72;
+              sp.alpha = 0.7 + Math.random() * 0.3;
+            }
+            fCtx.fillStyle = `rgba(255, 215, 120, ${sp.alpha})`;
+            fCtx.beginPath();
+            fCtx.arc(sp.x * fW, sp.y * fH, sp.r, 0, Math.PI * 2);
+            fCtx.fill();
+          }
+        }
+        requestAnimationFrame(renderFire);
+      }
+      requestAnimationFrame(renderFire);
+
+      /* ==========================================
+         2. INWARD-COMING FLAMES TRANSITION
+         ========================================== */
+      const iCtx = inwardCanvas.getContext('2d');
+      let inwardParticles = [];
+
+      function startInwardFlames(onComplete) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        inwardCanvas.width = w * dpr;
+        inwardCanvas.height = h * dpr;
+        iCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        inwardCanvas.classList.add('active');
+
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const maxR = Math.hypot(cx, cy) * 1.05;
+        inwardParticles = [];
+
+        const palette = ['#ffcb6b', '#ff9d3b', '#ff6e30', '#ffe8a3', '#e3b86a'];
+        for (let i = 0; i < 92; i++) {
+          const angle = (Math.PI * 2 * i) / 92 + (Math.random() - 0.5) * 0.25;
+          const dist = maxR * (0.65 + Math.random() * 0.45);
+          inwardParticles.push({
+            angle,
+            startDist: dist,
+            spin: (Math.random() - 0.5) * 0.03,
+            speed: 0.018 + Math.random() * 0.016,
+            size: 10 + Math.random() * 22,
+            color: palette[i % palette.length]
+          });
+        }
+
+        const startTime = performance.now();
+        const duration = 1150;
+
+        function tick(now) {
+          const p = Math.min((now - startTime) / duration, 1);
+          const easeIn = p * p * (3 - 2 * p);
+
+          iCtx.clearRect(0, 0, w, h);
+
+          const coreRadius = 24 + easeIn * 140;
+          const coreGlow = iCtx.createRadialGradient(cx, cy, 4, cx, cy, coreRadius);
+          coreGlow.addColorStop(0, `rgba(255, 246, 210, ${0.85 * Math.sin(p * Math.PI)})`);
+          coreGlow.addColorStop(0.45, `rgba(255, 165, 55, ${0.65 * Math.sin(p * Math.PI)})`);
+          coreGlow.addColorStop(1, 'rgba(255, 110, 30, 0)');
+          iCtx.fillStyle = coreGlow;
+          iCtx.beginPath();
+          iCtx.arc(cx, cy, coreRadius, 0, Math.PI * 2);
+          iCtx.fill();
+
+          for (const pt of inwardParticles) {
+            const localP = Math.min(1, p * (1.05 + pt.speed * 14));
+            const r = pt.startDist * (1 - Math.pow(localP, 1.45));
+            const a = pt.angle + pt.spin * localP * 12;
+            const x = cx + Math.cos(a) * r;
+            const y = cy + Math.sin(a) * r;
+
+            const tailR = Math.min(pt.startDist, r + pt.size * 2.6);
+            const tx = cx + Math.cos(a - pt.spin * 0.8) * tailR;
+            const ty = cy + Math.sin(a - pt.spin * 0.8) * tailR;
+
+            const grad = iCtx.createLinearGradient(tx, ty, x, y);
+            grad.addColorStop(0, 'rgba(255, 120, 30, 0)');
+            grad.addColorStop(0.5, pt.color);
+            grad.addColorStop(1, '#fff6d6');
+
+            iCtx.strokeStyle = grad;
+            iCtx.lineWidth = pt.size * 0.35 * (1 - localP * 0.45);
+            iCtx.lineCap = 'round';
+            iCtx.beginPath();
+            iCtx.moveTo(tx, ty);
+            iCtx.lineTo(x, y);
+            iCtx.stroke();
+          }
+
+          if (p < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            inwardCanvas.classList.remove('active');
+            iCtx.clearRect(0, 0, w, h);
+            if (onComplete) onComplete();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* ==========================================
+         3. LOHRI FOLK MELODY ("SUNDAR MUNDRIYE") + DHOL
+         ========================================== */
+      let audioCtx = null;
+      let musicPlaying = false;
+      let loopTimer = null;
+      let stepIdx = 0;
+
+      // "Sundar Mundriye Ho" style Punjabi folk phrase in D major / Bilawal-Khamaj feel
+      const melodySteps = [
+        // [freqHz, dholType]  dhol: 'B' = bass dagga, 'T' = treble tilli, 'BT' = both, '' = rest
+        [587.33, 'B'],   // Sun-
+        [587.33, 'T'],   // dar
+        [659.25, ''],    // mun-
+        [587.33, 'T'],   // dri-
+        [523.25, 'B'],   // ye
+        [587.33, ''],    // ho!
+        [440.00, 'T'],   // (echo)
+        [0,      'B'],
+        [587.33, 'B'],   // Te-
+        [659.25, 'T'],   // ra
+        [739.99, ''],    // kaun
+        [659.25, 'T'],   // vi-
+        [587.33, 'B'],   // cha-
+        [523.25, ''],    // ra
+        [440.00, 'BT'],  // ho!
+        [0,      'T']
+      ];
+
+      function playDhol(type, now) {
+        if (!type || !audioCtx) return;
+        if (type.includes('B')) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(118, now);
+          osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+        if (type.includes('T')) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      }
+
+      function playFolkNote(freq, now) {
+        if (!freq || !audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        // Warm tumbi + bansuri blend
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 0.5, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.065, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+
+        osc.connect(gain);
+        osc2.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc2.start(now);
+        osc.stop(now + 0.45);
+        osc2.stop(now + 0.45);
+      }
+
+      function startLohriSong() {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (loopTimer) clearInterval(loopTimer);
+
+        stepIdx = 0;
+        const tickStep = () => {
+          if (!musicPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const [freq, dhol] = melodySteps[stepIdx % melodySteps.length];
+          playFolkNote(freq, now);
+          playDhol(dhol, now);
+          stepIdx++;
+        };
+        tickStep();
+        loopTimer = setInterval(tickStep, 300);
+      }
+
+      function toggleMusic(forceState) {
+        const next = typeof forceState === 'boolean' ? forceState : !musicPlaying;
+        musicPlaying = next;
+        musicBtn.textContent = musicPlaying ? 'Pause' : 'Music';
+        if (musicPlaying) {
+          startLohriSong();
+        } else if (loopTimer) {
+          clearInterval(loopTimer);
+          loopTimer = null;
+        }
+      }
+
+      musicBtn.addEventListener('click', () => toggleMusic());
+
+      /* ==========================================
+         4. OPEN & REPLAY SEQUENCE
+         ========================================== */
+      function openInvitation() {
+        if (isOpening || isOpened) return;
+        isOpening = true;
+        fireIntensity = 1.45;
+        stage.classList.add('opening');
+        toggleMusic(true);
+
+        startInwardFlames(() => {
+          stage.classList.add('converged');
+          scene.classList.add('revealed');
+          petalsCanvas.classList.add('active');
+
+          setTimeout(() => {
+            stage.classList.add('is-done');
+            document.body.classList.remove('is-locked');
+            scene.classList.add('text-in');
+            musicBtn.classList.add('visible');
+            replayBtn.classList.add('visible');
+            isOpening = false;
+            isOpened = true;
+          }, 550);
+        });
+      }
+
+      function replayInvitation() {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        isOpening = false;
+        isOpened = false;
+        fireIntensity = 1;
+        toggleMusic(false);
+        document.body.classList.add('is-locked');
+        stage.classList.remove('opening', 'converged', 'is-done');
+        scene.classList.remove('revealed', 'text-in');
+        petalsCanvas.classList.remove('active');
+        scrollHint.classList.remove('hidden');
+        musicBtn.classList.remove('visible');
+        replayBtn.classList.remove('visible');
+      }
+
+      openBtn.addEventListener('click', openInvitation);
+      replayBtn.addEventListener('click', replayInvitation);
+
+      /* ==========================================
+         5. FLOATING GOLDEN EMBERS & MARIGOLD PETALS
+         ========================================== */
+      const pCtx = petalsCanvas.getContext('2d');
+      let pW = 0, pH = 0;
+      const particles = [];
+
+      function resizePetals() {
+        pW = window.innerWidth;
+        pH = window.innerHeight;
+        petalsCanvas.width = pW;
+        petalsCanvas.height = pH;
+      }
+      resizePetals();
+      window.addEventListener('resize', resizePetals);
+
+      const petalColors = [
+        'rgba(255, 195, 90, 0.62)',
+        'rgba(255, 145, 55, 0.55)',
+        'rgba(248, 231, 204, 0.5)',
+        'rgba(210, 65, 75, 0.45)'
+      ];
+
+      for (let i = 0; i < 36; i++) {
+        const isEmber = i % 2 === 0;
+        particles.push({
+          x: Math.random() * pW,
+          y: Math.random() * pH,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: isEmber ? -(0.35 + Math.random() * 0.55) : (0.45 + Math.random() * 0.7),
+          size: isEmber ? (1.5 + Math.random() * 2.2) : (3.5 + Math.random() * 4.5),
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.03,
+          color: petalColors[i % petalColors.length],
+          isEmber
+        });
+      }
+
+      function renderPetals() {
+        pCtx.clearRect(0, 0, pW, pH);
+        for (const p of particles) {
+          p.x += p.vx + Math.sin(p.y * 0.015) * 0.35;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (p.isEmber && p.y < -12) {
+            p.y = pH + 12;
+            p.x = Math.random() * pW;
+          } else if (!p.isEmber && p.y > pH + 12) {
+            p.y = -12;
+            p.x = Math.random() * pW;
+          }
+
+          pCtx.save();
+          pCtx.translate(p.x, p.y);
+          pCtx.rotate(p.rot);
+          pCtx.fillStyle = p.color;
+          pCtx.beginPath();
+          if (p.isEmber) {
+            pCtx.arc(0, 0, p.size, 0, Math.PI * 2);
+          } else {
+            pCtx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+          }
+          pCtx.fill();
+          pCtx.restore();
+        }
+        requestAnimationFrame(renderPetals);
+      }
+      requestAnimationFrame(renderPetals);
+
+      /* ==========================================
+         6. LIVE COUNTDOWN TO 8 JAN 2027, 6:00 PM IST
+         ========================================== */
+      const targetTime = new Date('2027-01-08T18:00:00+05:30').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMins = document.getElementById('cd-mins');
+      const elSecs = document.getElementById('cd-secs');
+
+      function updateCountdown() {
+        const diff = Math.max(0, targetTime - Date.now());
+        elDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        elHours.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        elMins.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        elSecs.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ==========================================
+         7. SCROLL REVEAL
+         ========================================== */
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) entry.target.classList.add('in');
+        }
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll('.rv').forEach((el) => observer.observe(el));
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) scrollHint.classList.add('hidden');
+      }, { passive: true });
+
+      /* ==========================================
+         8. SAVE TO CALENDAR (.ICS DOWNLOAD)
+         ========================================== */
+      function downloadICS() {
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Avitaj Singh First Lohri//Invite//EN',
+          'BEGIN:VEVENT',
+          'UID:avitaj-first-lohri-20270108@invite',
+          'DTSTAMP:20261210T060000Z',
+          'DTSTART:20270108T123000Z',
+          'DTEND:20270108T173000Z',
+          'SUMMARY:Avitaj Singh’s First Lohri (Ambreen’s little brother)',
+          'DESCRIPTION:Dr. Navreet Singh & Dr. Navneet warmly invite you to celebrate Avitaj Singh’s First Lohri! 6:00 PM onwards at Ureka Resort, Faridkot.',
+          'LOCATION:Ureka Resort, Faridkot',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Avitaj-Singh-First-Lohri.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.querySelectorAll('.save-cal-btn').forEach((btn) => {
+        btn.addEventListener('click', downloadICS);
+      });
+    })();
+  </script>
+</body>
+</html>
