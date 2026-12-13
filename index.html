@@ -3,27 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Avitaj Singh’s First Lohri — 8 January 2027</title>
-  <meta name="description" content="Dr. Navreet Singh & Dr. Navneet warmly invite you to celebrate Avitaj Singh’s First Lohri (Ambreen’s little brother) on Friday, 8 January 2027, 6:00 PM onwards at Ureka Resort, Faridkot." />
+  <title>Avitaj Singh’s First Lohri — 8th January 2027</title>
+  <meta name="description" content="With the blessings of Waheguru Ji, Dr. Navreet Singh & Dr. Navneet joyfully invite you to celebrate the First Lohri of Ambreen's little brother, Avitaj Singh, on Friday, 8th January 2027, 6 PM onwards at Eureka Resort, Faridkot, Punjab." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Gurmukhi:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&family=Noto+Serif+Gurmukhi:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" />
 
   <style>
     :root {
+      --cream-bg: #fbf5e8;
+      --cream-card: #fdf8ee;
+      --ink: #241612;
+      --ink-soft: #4e382e;
+      --red: #d41c24;
+      --gold: #d6982c;
+      --gold-bright: #ffcb6b;
+      --blue-heart: #1982e8;
       --maroon-deep: #3c0510;
       --maroon: #5a0a17;
-      --maroon-mid: #430611;
       --maroon-glow: #86172b;
-      --gold: #e3b86a;
-      --gold-soft: rgba(227, 184, 106, 0.38);
-      --gold-faint: rgba(227, 184, 106, 0.18);
-      --cream: #f8e7cc;
-      --ivory: #fbefe3;
-      --rose-taupe: #ddb7ab;
-      --crimson-ink: #6b0e1c;
-      --ink-dark: #2b1b1e;
     }
 
     *, *::before, *::after {
@@ -34,31 +33,22 @@
 
     html {
       scroll-behavior: smooth;
-      background: var(--maroon-deep);
-      color: var(--ivory);
-      font-family: 'EB Garamond', Georgia, serif;
+      background: var(--cream-bg);
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
       min-height: 100vh;
       overflow-x: hidden;
-      background: radial-gradient(circle at 50% 25%, var(--maroon-glow) 0%, var(--maroon) 48%, var(--maroon-deep) 100%);
-      color: var(--ivory);
+      background: var(--cream-bg);
+      color: var(--ink);
     }
 
     body.is-locked {
       overflow: hidden;
       height: 100vh;
-    }
-
-    /* Subtle gold inset frame */
-    .gold-frame {
-      position: fixed;
-      inset: 14px;
-      border: 1px solid var(--gold-soft);
-      pointer-events: none;
-      z-index: 60;
     }
 
     /* ========================
@@ -74,6 +64,14 @@
       background: radial-gradient(circle at 50% 42%, var(--maroon-glow) 0%, var(--maroon) 52%, var(--maroon-deep) 100%);
       transition: opacity 0.9s ease, visibility 0.9s ease;
       overflow: hidden;
+    }
+
+    .stage::after {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(227, 184, 106, 0.38);
+      pointer-events: none;
     }
 
     .stage.is-done {
@@ -109,7 +107,7 @@
       font-size: 11px;
       letter-spacing: 0.34em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: #e3b86a;
       margin-bottom: 10px;
     }
 
@@ -117,7 +115,7 @@
       font-family: 'Pinyon Script', cursive;
       font-size: clamp(42px, 10vw, 58px);
       font-weight: 400;
-      color: var(--gold);
+      color: #e3b86a;
       line-height: 1.1;
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
       margin-bottom: 10px;
@@ -134,20 +132,20 @@
     .mono-rule {
       width: 64px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+      background: linear-gradient(90deg, transparent, rgba(227, 184, 106, 0.45), transparent);
     }
 
     .mono {
       font-family: 'Cinzel', serif;
       font-size: 13px;
       letter-spacing: 0.24em;
-      color: var(--ivory);
+      color: #fbefe3;
     }
 
     .mono span {
       font-family: 'Pinyon Script', cursive;
       font-size: 19px;
-      color: var(--gold);
+      color: #e3b86a;
       letter-spacing: 0;
       margin: 0 4px;
     }
@@ -210,7 +208,7 @@
       font-family: 'Cinzel', serif;
       font-size: 12px;
       letter-spacing: 0.34em;
-      color: var(--gold);
+      color: #e3b86a;
       text-transform: uppercase;
       animation: breathe 2.4s ease-in-out infinite;
     }
@@ -233,233 +231,7 @@
 
     #inwardFlames.active { opacity: 1; }
 
-    /* ========================
-       PAGE 1: HERO REVEAL
-       ======================== */
-    .scene-wrap {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: var(--maroon-deep);
-    }
-
-    .scene {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      min-height: 620px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      clip-path: circle(0% at 50% 50%);
-      transition: clip-path 1.75s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
-    }
-
-    .scene.revealed {
-      clip-path: circle(155% at 50% 50%);
-    }
-
-    .scene-bg-blur {
-      position: absolute;
-      inset: -6%;
-      background-image: url('assets/lohri-hero.jpg');
-      background-size: cover;
-      background-position: center;
-      filter: blur(26px) brightness(0.55) saturate(1.15);
-      transform: scale(1.08);
-      z-index: 0;
-    }
-
-    .scene-card {
-      position: relative;
-      height: 100%;
-      width: min(100vw, calc(100vh * 0.6667));
-      max-width: 100%;
-      overflow: hidden;
-      box-shadow: 0 0 80px rgba(0, 0, 0, 0.65);
-      z-index: 1;
-    }
-
-    @media (max-width: 760px) {
-      .scene-card { width: 100vw; }
-    }
-
-    .scene-zoom {
-      width: 100%;
-      height: 100%;
-      background-image: url('assets/lohri-hero.jpg');
-      background-size: cover;
-      background-position: center bottom;
-      transform: scale(1.15);
-      transition: transform 6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .scene.revealed .scene-zoom {
-      transform: scale(1);
-      animation: kenBurns 26s ease-in-out 6s infinite alternate;
-    }
-
-    @keyframes kenBurns {
-      0% { transform: scale(1) translateY(0); }
-      100% { transform: scale(1.05) translateY(-1.5%); }
-    }
-
-    .scene-glow {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 80% 42% at 50% 18%, rgba(251, 239, 227, 0.78) 0%, rgba(248, 231, 204, 0.28) 55%, transparent 80%),
-        radial-gradient(circle at 50% 76%, rgba(255, 165, 62, 0.24) 0%, transparent 45%);
-      pointer-events: none;
-      z-index: 2;
-      animation: sunPulse 5s ease-in-out infinite alternate;
-    }
-
-    @keyframes sunPulse {
-      0% { opacity: 0.85; }
-      100% { opacity: 1; }
-    }
-
-    .scene-bottom-fade {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 110px;
-      background: linear-gradient(to bottom, transparent, #0e1b2c);
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      top: clamp(34px, 6.5vh, 72px);
-      left: 0;
-      right: 0;
-      z-index: 4;
-      text-align: center;
-      padding: 0 24px;
-      pointer-events: none;
-    }
-
-    .hero-eyebrow,
-    .hero-names,
-    .hero-rel,
-    .hero-date,
-    .hero-venue {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 1.1s ease, transform 1.1s ease;
-    }
-
-    .scene.text-in .hero-eyebrow { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
-    .scene.text-in .hero-names { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
-    .scene.text-in .hero-rel { opacity: 1; transform: translateY(0); transition-delay: 0.55s; }
-    .scene.text-in .hero-date { opacity: 1; transform: translateY(0); transition-delay: 0.8s; }
-    .scene.text-in .hero-venue { opacity: 1; transform: translateY(0); transition-delay: 1.05s; }
-
-    .hero-eyebrow {
-      font-family: 'Cinzel', serif;
-      font-size: 11px;
-      letter-spacing: 0.34em;
-      color: var(--crimson-ink);
-      margin-bottom: 4px;
-      text-shadow: 0 1px 10px rgba(251, 239, 227, 0.95);
-    }
-
-    .hero-names {
-      font-family: 'Pinyon Script', cursive;
-      font-size: clamp(42px, 9vw, 64px);
-      line-height: 1.0;
-      color: var(--crimson-ink);
-      text-shadow: 0 2px 18px rgba(251, 239, 227, 0.95), 0 0 32px rgba(251, 239, 227, 0.9);
-      margin-bottom: 4px;
-    }
-
-    .hero-names .sub-script {
-      display: block;
-      font-size: 0.76em;
-      margin-top: 2px;
-    }
-
-    .hero-rel {
-      font-family: 'EB Garamond', serif;
-      font-style: italic;
-      font-size: clamp(15px, 3vw, 18px);
-      color: var(--crimson-ink);
-      margin-bottom: 8px;
-      text-shadow: 0 1px 10px rgba(251, 239, 227, 0.95);
-    }
-
-    .hero-date {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: 'Cinzel', serif;
-      font-size: clamp(11px, 2.5vw, 13px);
-      letter-spacing: 0.28em;
-      color: var(--ink-dark);
-      text-shadow: 0 1px 10px rgba(251, 239, 227, 0.95);
-    }
-
-    .hero-date::before,
-    .hero-date::after {
-      content: '';
-      width: 26px;
-      height: 1px;
-      background: rgba(107, 14, 28, 0.5);
-    }
-
-    .hero-venue {
-      margin-top: 5px;
-      font-family: 'Cinzel', serif;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      color: rgba(43, 27, 30, 0.88);
-      text-transform: uppercase;
-      text-shadow: 0 1px 10px rgba(251, 239, 227, 0.95);
-    }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-      pointer-events: none;
-    }
-
-    .scene.text-in .scroll-hint { opacity: 0.9; transition-delay: 1.4s; }
-    .scroll-hint.hidden { opacity: 0 !important; }
-
-    .scroll-hint span {
-      font-family: 'Cinzel', serif;
-      font-size: 9px;
-      letter-spacing: 0.34em;
-      color: var(--cream);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
-    }
-
-    .scroll-line {
-      width: 1px;
-      height: 22px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-      animation: scrollDrop 1.8s ease-in-out infinite;
-    }
-
-    @keyframes scrollDrop {
-      0% { transform: scaleY(0.3); transform-origin: top; opacity: 0.3; }
-      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
-      100% { transform: scaleY(0.3); transform-origin: bottom; opacity: 0.3; }
-    }
-
+    /* Floating Embers & Petals */
     #petals {
       position: fixed;
       inset: 0;
@@ -474,304 +246,477 @@
     #petals.active { opacity: 1; }
 
     /* ========================
-       PAGE 2: COMPACT INVITE CARD
+       MAIN 4-PAGE CONTAINER
        ======================== */
-    .page-two {
+    .invite-shell {
+      position: relative;
+      width: 100%;
+      background: var(--cream-bg);
+      clip-path: circle(0% at 50% 50%);
+      transition: clip-path 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .invite-shell.revealed {
+      clip-path: circle(160% at 50% 50%);
+    }
+
+    .card-page {
       position: relative;
       min-height: 100vh;
-      padding: 64px 24px 86px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 50% 12%, rgba(227, 184, 106, 0.16) 0%, transparent 55%),
-        radial-gradient(circle at 50% 85%, rgba(255, 157, 59, 0.12) 0%, transparent 50%),
-        linear-gradient(180deg, #0e1b2c 0%, #152840 52%, #0b1522 100%);
-    }
-
-    .card-panel {
-      max-width: 640px;
-      width: 100%;
+      max-width: 540px;
       margin: 0 auto;
+      background: radial-gradient(circle at 50% 25%, #fffcf5 0%, var(--cream-bg) 75%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
       text-align: center;
-      position: relative;
-      z-index: 2;
-      padding: 36px 26px;
-      border: 1px solid rgba(227, 184, 106, 0.28);
-      background: linear-gradient(160deg, rgba(21, 40, 64, 0.78), rgba(11, 21, 34, 0.9));
-      border-radius: 8px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      border-left: 1px solid rgba(214, 152, 44, 0.22);
+      border-right: 1px solid rgba(214, 152, 44, 0.22);
+      border-bottom: 2px dashed rgba(214, 152, 44, 0.3);
+      padding-bottom: 0;
     }
 
+    /* Animated String Lights & Hanging Lanterns */
+    .lights-header {
+      position: relative;
+      width: 100%;
+      height: 92px;
+      flex-shrink: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .lights-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bulb {
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+    .bulb:nth-child(2n) { animation-delay: 0.6s; }
+    .bulb:nth-child(3n) { animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; filter: drop-shadow(0 0 2px #ffd86b); }
+      100% { opacity: 1; filter: drop-shadow(0 0 9px #ffbe3b); }
+    }
+
+    .lantern {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: lanternSway 3.6s ease-in-out infinite alternate;
+    }
+    .lantern.right { animation-delay: 1.4s; }
+
+    @keyframes lanternSway {
+      0% { transform: rotate(-3deg); }
+      100% { transform: rotate(3deg); }
+    }
+
+    /* Page Body Content */
+    .page-body {
+      position: relative;
+      z-index: 3;
+      padding: 4px 24px 12px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Staggered Reveal Animations */
     .rv {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: translateY(22px) scale(0.98);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .rv.in {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
-    .gurmukhi-ik {
-      font-family: 'Noto Serif Gurmukhi', serif;
-      font-size: 19px;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.22s; }
+    .d3 { transition-delay: 0.36s; }
+    .d4 { transition-delay: 0.50s; }
+    .d5 { transition-delay: 0.64s; }
 
-    .gurmukhi-verse {
-      font-family: 'Noto Serif Gurmukhi', serif;
-      font-size: clamp(15px, 3.4vw, 18px);
-      line-height: 1.7;
-      color: var(--cream);
-      margin-bottom: 4px;
-    }
-
-    .verse-trans {
-      font-style: italic;
-      font-size: 14px;
-      color: #c8d2de;
-      margin-bottom: 20px;
-    }
-
-    .divider {
-      display: flex;
+    /* ========================
+       PAGE 1 STYLES
+       ======================== */
+    .lohri-wordmark {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin: 18px auto;
-      max-width: 260px;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
-    }
-
-    .hosts-label {
-      font-family: 'Cinzel', serif;
-      font-size: 10px;
-      letter-spacing: 0.3em;
-      color: var(--gold);
-      text-transform: uppercase;
+      gap: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 8vw, 42px);
+      letter-spacing: 0.06em;
+      color: var(--red);
       margin-bottom: 6px;
     }
 
-    .hosts-names {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(15px, 3.5vw, 19px);
-      letter-spacing: 0.14em;
-      color: var(--cream);
+    .dhol-o {
+      width: 48px;
+      height: 48px;
+      animation: dholBeat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes dholBeat {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.08) rotate(-4deg); }
+      50% { transform: scale(1) rotate(0deg); }
+      75% { transform: scale(1.06) rotate(4deg); }
+    }
+
+    .script-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(40px, 10vw, 52px);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.12;
       margin-bottom: 10px;
     }
 
-    .invite-lead {
-      font-size: 16px;
+    .body-copy {
+      font-size: clamp(14px, 3.6vw, 16px);
+      font-weight: 600;
       line-height: 1.55;
-      color: #d3dde8;
-      max-width: 460px;
-      margin: 0 auto 14px;
+      color: var(--ink);
+      max-width: 420px;
+      margin: 0 auto 12px;
     }
 
-    .spotlight-name {
-      font-family: 'Pinyon Script', cursive;
-      font-size: clamp(44px, 10vw, 62px);
-      color: var(--gold);
-      line-height: 1.05;
-    }
-
-    .spotlight-rel {
-      font-style: italic;
-      font-size: 16px;
-      color: var(--cream);
-      margin-bottom: 18px;
-    }
-
-    /* Date Badge */
-    .date-badge {
+    .avitaj-row {
       display: inline-flex;
       align-items: center;
-      gap: 16px;
-      margin: 4px auto 12px;
+      gap: 10px;
+      margin: 4px 0 10px;
     }
 
-    .date-side {
-      font-family: 'Cinzel', serif;
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      color: var(--gold);
-      border-top: 1px solid var(--gold-soft);
-      border-bottom: 1px solid var(--gold-soft);
-      padding: 5px 10px;
+    .avitaj-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(42px, 10.5vw, 56px);
+      color: var(--ink);
+      line-height: 1;
     }
 
-    .date-circle {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      display: flex;
+    .blue-heart {
+      display: inline-block;
+      color: var(--blue-heart);
+      font-size: 26px;
+      animation: heartPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.22); }
+      60% { transform: scale(0.96); }
+    }
+
+    .grandson-row {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-family: 'Cinzel', serif;
-      font-size: 22px;
-      font-weight: 500;
-      color: var(--cream);
-      background: radial-gradient(circle, rgba(227, 184, 106, 0.2), transparent 70%);
-    }
-
-    .venue-highlight {
-      font-family: 'Cinzel', serif;
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      color: var(--ivory);
-      text-transform: uppercase;
+      gap: 10px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: var(--ink);
       margin-bottom: 4px;
     }
 
-    .venue-time {
-      font-family: 'Cinzel', serif;
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      color: var(--gold);
-      margin-bottom: 22px;
+    .arrow-line {
+      width: 44px;
+      height: 1px;
+      background: var(--ink);
+      position: relative;
     }
 
-    /* Countdown */
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(58px, 92px));
-      justify-content: center;
-      gap: 10px;
-      margin: 0 auto 24px;
+    .grandparents {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(26px, 6.5vw, 33px);
+      line-height: 1.25;
+      color: var(--ink);
     }
 
-    .cd-box {
-      border: 1px solid var(--gold-soft);
-      background: rgba(11, 21, 34, 0.65);
-      padding: 10px 6px;
-      border-radius: 4px;
+    /* ========================
+       PAGE 2 STYLES
+       ======================== */
+    .bonfire-badge {
+      width: 112px;
+      height: 84px;
+      margin: 0 auto 8px;
     }
 
-    .cd-num {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(20px, 4.5vw, 26px);
-      color: var(--cream);
-      line-height: 1.1;
+    .flame-flicker {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flicker 1.4s ease-in-out infinite alternate;
     }
 
-    .cd-unit {
-      font-family: 'Cinzel', serif;
-      font-size: 8px;
-      letter-spacing: 0.22em;
-      color: var(--gold);
-      margin-top: 4px;
+    @keyframes flicker {
+      0% { transform: scaleY(0.95) skewX(-2deg); }
+      100% { transform: scaleY(1.06) skewX(2deg); }
     }
 
-    .cta-group {
+    .date-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(32px, 8vw, 42px);
+      line-height: 1.18;
+      color: var(--ink);
+      margin: 6px 0 4px;
+    }
+
+    .time-bold {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: clamp(22px, 5.5vw, 28px);
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .time-bold em {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.35em;
+      font-weight: 400;
+    }
+
+    .ornate-rule {
+      width: 240px;
+      height: 16px;
+      margin: 4px auto 10px;
+    }
+
+    .venue-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .venue-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: clamp(16px, 4.2vw, 20px);
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .action-pills {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 22px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .cta-solid {
+    .pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
+      gap: 6px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: var(--cream);
-      color: #0e1b2c;
-      border: 1px solid var(--cream);
-      font-family: 'Cinzel', serif;
-      font-size: 10px;
-      letter-spacing: 0.2em;
+      border: 1.5px solid var(--gold);
+      background: #fff9eb;
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--gold);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ========================
+       PAGE 3 STYLES
+       ======================== */
+    .bhangra-wrap {
+      width: min(210px, 56vw);
+      margin: 0 auto 10px;
+      animation: danceSway 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes danceSway {
+      0% { transform: translateY(0) rotate(-2deg); }
+      100% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    .from-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: 34px;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .hosts-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(34px, 8.5vw, 46px);
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    /* ========================
+       PAGE 4 STYLES
+       ======================== */
+    .happy-lohri-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .happy-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #21a6a6;
+      margin-top: -6px;
+    }
+
+    .lohri-orange {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #e66c18;
+      line-height: 1;
+    }
+
+    .gurmukhi-block {
+      font-family: 'Noto Serif Gurmukhi', serif;
+      color: var(--ink);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .gurmukhi-line {
+      font-size: clamp(16px, 4.2vw, 20px);
+      font-weight: 600;
+    }
+
+    .gurmukhi-hero {
+      font-size: clamp(24px, 6.2vw, 30px);
+      font-weight: 700;
+      margin: 4px 0;
+      color: #1c100d;
+    }
+
+    .gurmukhi-wish {
+      font-size: clamp(16px, 4.2vw, 20px);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .bunting-svg {
+      width: 100%;
+      height: 22px;
+      margin-bottom: 2px;
+    }
+
+    /* Bottom Scene Illustrations */
+    .scene-art-wrap {
+      width: 100%;
+      position: relative;
+      margin-top: auto;
+      overflow: hidden;
+    }
+
+    .scene-art {
+      width: 100%;
+      display: block;
+      mix-blend-mode: multiply;
+      transform-origin: bottom center;
+    }
+
+    .bounce-art {
+      animation: gentleBounce 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleBounce {
+      0% { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.02) translateY(-4px); }
+    }
+
+    .art-fade-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: linear-gradient(to bottom, var(--cream-bg), transparent);
+      pointer-events: none;
+    }
+
+    /* ========================
+       FLOATING CONTROLS & PAGE DOTS
+       ======================== */
+    .page-dots {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 62;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .page-dots.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .page-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(251, 245, 232, 0.8);
       cursor: pointer;
       transition: transform 0.25s ease, background 0.25s ease;
     }
 
-    .cta-solid:hover {
-      background: var(--gold);
-      border-color: var(--gold);
-      transform: translateY(-2px);
+    .page-dot.active {
+      background: var(--red);
+      border-color: var(--red);
+      transform: scale(1.28);
     }
 
-    .cta-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-soft);
-      background: rgba(227, 184, 106, 0.08);
-      color: var(--gold);
-      font-family: 'Cinzel', serif;
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .cta-outline:hover {
-      background: var(--gold);
-      color: #0e1b2c;
-    }
-
-    .sig-line {
-      font-family: 'Pinyon Script', cursive;
-      font-size: 34px;
-      color: var(--ivory);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .beat-heart {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 0.58em;
-      animation: beat 1.8s ease-in-out infinite;
-    }
-
-    @keyframes beat {
-      0%, 100% { transform: scale(1); }
-      25% { transform: scale(1.18); }
-      45% { transform: scale(1); }
-      65% { transform: scale(1.14); }
-    }
-
-    .tiny-foot {
-      margin-top: 6px;
-      font-family: 'Cinzel', serif;
-      font-size: 9px;
-      letter-spacing: 0.26em;
-      color: rgba(221, 183, 171, 0.65);
-    }
-
-    /* Fixed Bottom Corner Controls */
     .corner-btn {
       position: fixed;
-      bottom: 22px;
+      bottom: 18px;
       z-index: 65;
       padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid var(--gold-soft);
-      background: rgba(60, 5, 16, 0.8);
+      border: 1.5px solid var(--gold);
+      background: rgba(36, 22, 18, 0.86);
       backdrop-filter: blur(8px);
-      color: var(--gold);
-      font-family: 'Cinzel', serif;
+      color: #ffcb6b;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
       font-size: 10px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
       opacity: 0;
@@ -780,15 +725,13 @@
     }
 
     .corner-btn.visible { opacity: 1; pointer-events: auto; }
-    .corner-btn:hover { background: var(--gold); color: var(--maroon-deep); }
+    .corner-btn:hover { background: var(--gold); color: var(--ink); }
 
-    #musicBtn { left: 22px; }
-    #replayBtn { right: 22px; }
+    #musicBtn { left: 16px; }
+    #replayBtn { right: 16px; }
   </style>
 </head>
 <body class="is-locked">
-
-  <div class="gold-frame" aria-hidden="true"></div>
 
   <!-- SPLASH STAGE WITH INTERACTIVE LOHRI FIRE -->
   <div class="stage" id="stage">
@@ -821,95 +764,285 @@
   <!-- FLOATING EMBERS & PETALS -->
   <canvas id="petals" aria-hidden="true"></canvas>
 
-  <!-- PAGE 1: REVEALED HERO SCENE -->
-  <div class="scene-wrap">
-    <section class="scene" id="scene">
-      <div class="scene-bg-blur" aria-hidden="true"></div>
-      <div class="scene-card">
-        <div class="scene-zoom"></div>
-        <div class="scene-glow" aria-hidden="true"></div>
-        <div class="scene-bottom-fade" aria-hidden="true"></div>
+  <!-- PAGE INDICATOR DOTS -->
+  <nav class="page-dots" id="pageDots" aria-label="Card pages">
+    <button class="page-dot active" data-target="page1" aria-label="Page 1"></button>
+    <button class="page-dot" data-target="page2" aria-label="Page 2"></button>
+    <button class="page-dot" data-target="page3" aria-label="Page 3"></button>
+    <button class="page-dot" data-target="page4" aria-label="Page 4"></button>
+  </nav>
 
-        <div class="hero-overlay">
-          <p class="hero-eyebrow">First Lohri Celebration</p>
-          <h2 class="hero-names">
-            Avitaj Singh’s
-            <span class="sub-script">First Lohri</span>
-          </h2>
-          <p class="hero-rel">Ambreen’s little brother</p>
-          <div class="hero-date">08 · 01 · 2027</div>
-          <p class="hero-venue">Ureka Resort, Faridkot · 6:00 PM Onwards</p>
-        </div>
+  <!-- 4-PAGE ANIMATED INVITATION -->
+  <main class="invite-shell" id="inviteShell">
 
-        <div class="scroll-hint" id="scrollHint" aria-hidden="true">
-          <span>Scroll</span>
-          <div class="scroll-line"></div>
-        </div>
+    <!-- ==================== PAGE 1 ==================== -->
+    <section class="card-page" id="page1">
+      <div class="lights-header" aria-hidden="true">
+        <svg class="lights-svg" viewBox="0 0 540 92" preserveAspectRatio="none">
+          <path d="M0,12 Q135,54 270,18 T540,14" fill="none" stroke="#3c2a21" stroke-width="1.6"/>
+          <path d="M0,26 Q180,4 360,34 T540,20" fill="none" stroke="#3c2a21" stroke-width="1.2"/>
+          <circle class="bulb" cx="62" cy="31" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="122" cy="38" r="5.5" fill="#ffd24d"/>
+          <circle class="bulb" cx="188" cy="34" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="255" cy="21" r="5.5" fill="#ffd24d"/>
+          <circle class="bulb" cx="322" cy="24" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="388" cy="34" r="5.5" fill="#ffd24d"/>
+          <circle class="bulb" cx="458" cy="28" r="5" fill="#ffe17d"/>
+          <!-- Left Lantern -->
+          <g class="lantern" transform="translate(36,24)">
+            <line x1="12" y1="-10" x2="12" y2="8" stroke="#3c2a21" stroke-width="1.5"/>
+            <rect x="4" y="8" width="16" height="24" rx="3" fill="#ffcf63" stroke="#3c2a21" stroke-width="1.6"/>
+            <path d="M2,8 L12,1 L22,8 Z" fill="#3c2a21"/>
+          </g>
+          <!-- Right Lantern -->
+          <g class="lantern right" transform="translate(480,22)">
+            <line x1="12" y1="-10" x2="12" y2="8" stroke="#3c2a21" stroke-width="1.5"/>
+            <rect x="4" y="8" width="16" height="24" rx="3" fill="#ffcf63" stroke="#3c2a21" stroke-width="1.6"/>
+            <path d="M2,8 L12,1 L22,8 Z" fill="#3c2a21"/>
+          </g>
+        </svg>
       </div>
-    </section>
 
-    <!-- PAGE 2: COMPACT INVITATION DETAILS -->
-    <section class="page-two">
-      <div class="card-panel">
-        <div class="rv">
-          <p class="gurmukhi-ik">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ</p>
-          <p class="gurmukhi-verse">ਲੱਖ ਖੁਸ਼ੀਆਂ ਪਾਤਸ਼ਾਹੀਆਂ ਜੇ ਸਤਿਗੁਰੁ ਨਦਰਿ ਕਰੇਇ ॥</p>
-          <p class="verse-trans">“Hundreds of thousands of joys abound when the True Guru bestows His grace.”</p>
-        </div>
-
-        <div class="divider rv" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-            <path d="M18 4C18 4 23 11 23 16C23 19.5 20.8 22 18 22C15.2 22 13 19.5 13 16C13 11 18 4 18 4Z" stroke="#e3b86a" stroke-width="1.3"/>
-            <path d="M18 11C18 11 20.5 14.5 20.5 17C20.5 18.8 19.4 20 18 20C16.6 20 15.5 18.8 15.5 17C15.5 14.5 18 11 18 11Z" fill="#e3b86a" fill-opacity="0.35"/>
-            <path d="M9 27L27 23M9 23L27 27" stroke="#e3b86a" stroke-width="1.4" stroke-linecap="round"/>
+      <div class="page-body">
+        <div class="lohri-wordmark rv d1">
+          <span>L</span>
+          <svg class="dhol-o" viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="32" rx="18" ry="22" fill="#e67e22" stroke="#7c2d12" stroke-width="2.5"/>
+            <ellipse cx="32" cy="14" rx="14" ry="5" fill="#fef3c7" stroke="#7c2d12" stroke-width="2"/>
+            <path d="M16,20 L24,48 M26,18 L34,50 M38,18 L46,48" stroke="#fef3c7" stroke-width="2"/>
           </svg>
+          <span>HRI</span>
         </div>
 
-        <div class="rv">
-          <p class="hosts-label">With Warm Love From</p>
-          <p class="hosts-names">Dr. Navreet Singh &amp; Dr. Navneet</p>
-          <p class="invite-lead">
-            Cordially invite you to join the bonfire, dhol &amp; festive dinner celebrating
-          </p>
-          <div class="spotlight-name">Avitaj Singh’s First Lohri</div>
-          <p class="spotlight-rel">Ambreen’s little brother</p>
+        <h1 class="script-heading rv d2">Lohri Celebration</h1>
+
+        <p class="body-copy rv d2">
+          With the blessings of Waheguru Ji,<br/>
+          We joyfully invite you to celebrate the First Lohri<br/>
+          <strong>of Ambreen’s little brother</strong>
+        </p>
+
+        <div class="avitaj-row rv d3">
+          <span class="blue-heart" aria-hidden="true">💙</span>
+          <span class="avitaj-name">Avitaj Singh</span>
+          <span class="blue-heart" aria-hidden="true">💙</span>
         </div>
 
-        <div class="rv">
-          <div class="date-badge">
-            <span class="date-side">FRIDAY</span>
-            <span class="date-circle">08</span>
-            <span class="date-side">JANUARY 2027</span>
-          </div>
-          <p class="venue-highlight">Ureka Resort, Faridkot</p>
-          <p class="venue-time">6:00 PM Onwards</p>
+        <div class="grandson-row rv d4">
+          <span class="arrow-line"></span>
+          <span>Grandson of</span>
+          <span class="arrow-line"></span>
         </div>
 
-        <div class="rv">
-          <div class="countdown" id="countdown">
-            <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-unit">Days</div></div>
-            <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-unit">Hours</div></div>
-            <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-unit">Minutes</div></div>
-            <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-unit">Seconds</div></div>
-          </div>
+        <p class="grandparents rv d5">
+          Sardar Surinder Singh &amp;<br/>
+          Sardarni Kamaljeet Kaur
+        </p>
+      </div>
 
-          <div class="cta-group">
-            <a class="cta-solid" href="https://www.google.com/maps/search/?api=1&query=Ureka+Resort+Faridkot" target="_blank" rel="noopener">
-              View Location
-            </a>
-            <button class="cta-outline save-cal-btn" type="button">
-              Save to Calendar
-            </button>
-          </div>
-
-          <div class="sig-line">
-            Avitaj Singh <span class="beat-heart" aria-hidden="true">♥</span>
-          </div>
-          <p class="tiny-foot">08 · 01 · 2027 · UREKA RESORT, FARIDKOT</p>
-        </div>
+      <div class="scene-art-wrap rv d4">
+        <div class="art-fade-top"></div>
+        <img class="scene-art bounce-art" src="assets/p1-baby.jpg" alt="Baby Avitaj Singh dancing with dhol players" />
       </div>
     </section>
-  </div>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <section class="card-page" id="page2">
+      <div class="lights-header" aria-hidden="true">
+        <svg class="lights-svg" viewBox="0 0 540 92" preserveAspectRatio="none">
+          <path d="M0,14 Q145,52 275,18 T540,14" fill="none" stroke="#3c2a21" stroke-width="1.6"/>
+          <circle class="bulb" cx="78" cy="34" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="152" cy="36" r="5.5" fill="#ffd24d"/>
+          <circle class="bulb" cx="228" cy="24" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="308" cy="22" r="5.5" fill="#ffd24d"/>
+          <circle class="bulb" cx="388" cy="32" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="462" cy="26" r="5.5" fill="#ffd24d"/>
+          <g class="lantern" transform="translate(36,24)">
+            <line x1="12" y1="-10" x2="12" y2="8" stroke="#3c2a21" stroke-width="1.5"/>
+            <rect x="4" y="8" width="16" height="24" rx="3" fill="#ffcf63" stroke="#3c2a21" stroke-width="1.6"/>
+            <path d="M2,8 L12,1 L22,8 Z" fill="#3c2a21"/>
+          </g>
+          <g class="lantern right" transform="translate(480,22)">
+            <line x1="12" y1="-10" x2="12" y2="8" stroke="#3c2a21" stroke-width="1.5"/>
+            <rect x="4" y="8" width="16" height="24" rx="3" fill="#ffcf63" stroke="#3c2a21" stroke-width="1.6"/>
+            <path d="M2,8 L12,1 L22,8 Z" fill="#3c2a21"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="page-body">
+        <svg class="bonfire-badge rv d1" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+          <g class="flame-flicker">
+            <path d="M60,8 C72,26 76,42 60,56 C44,42 48,26 60,8 Z" fill="#f97316"/>
+            <path d="M60,20 C67,32 69,43 60,52 C51,43 53,32 60,20 Z" fill="#fde047"/>
+          </g>
+          <rect x="34" y="54" width="52" height="9" rx="4" transform="rotate(-14 60 58)" fill="#78350f"/>
+          <rect x="34" y="54" width="52" height="9" rx="4" transform="rotate(14 60 58)" fill="#92400e"/>
+          <ellipse cx="26" cy="48" rx="10" ry="12" transform="rotate(-18 26 48)" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+          <path d="M74,46 L94,20 M79,48 L99,26" stroke="#eab308" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="86" cy="64" rx="13" ry="7" fill="#b45309"/>
+        </svg>
+
+        <p class="body-copy rv d2">
+          Let’s gather around the sacred fire,<br/>
+          enjoy the sweetness of revri &amp; popcorn,<br/>
+          and shower our little one with your<br/>
+          love and blessings.
+        </p>
+
+        <div class="date-script rv d3">
+          On Friday,<br/>
+          8th January 2027
+        </div>
+
+        <p class="time-bold rv d3">6 PM <em>onwards</em></p>
+
+        <svg class="ornate-rule rv d4" viewBox="0 0 240 16" fill="none" aria-hidden="true">
+          <line x1="10" y1="8" x2="104" y2="8" stroke="#b47b2b" stroke-width="1.2"/>
+          <path d="M120,2 L126,8 L120,14 L114,8 Z" fill="#b47b2b"/>
+          <line x1="136" y1="8" x2="230" y2="8" stroke="#b47b2b" stroke-width="1.2"/>
+        </svg>
+
+        <div class="venue-label rv d4">
+          <span>📍</span>
+          <span>Venue</span>
+        </div>
+
+        <p class="venue-text rv d5">
+          Eureka Resort,<br/>
+          Faridkot, Punjab
+        </p>
+
+        <div class="action-pills rv d5">
+          <a class="pill-btn" href="https://www.google.com/maps/search/?api=1&query=Eureka+Resort+Faridkot+Punjab" target="_blank" rel="noopener">
+            View Location
+          </a>
+          <button class="pill-btn save-cal-btn" type="button">
+            Save to Calendar
+          </button>
+        </div>
+      </div>
+
+      <div class="scene-art-wrap rv d4">
+        <div class="art-fade-top"></div>
+        <img class="scene-art bounce-art" src="assets/p2-parents.jpg" alt="Parents cradling baby Avitaj Singh" />
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <section class="card-page" id="page3">
+      <div class="lights-header" aria-hidden="true">
+        <svg class="lights-svg" viewBox="0 0 540 92" preserveAspectRatio="none">
+          <path d="M0,14 Q135,54 270,18 T540,14" fill="none" stroke="#3c2a21" stroke-width="1.6"/>
+          <circle class="bulb" cx="72" cy="34" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="148" cy="36" r="5.5" fill="#ffd24d"/>
+          <circle class="bulb" cx="224" cy="24" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="304" cy="22" r="5.5" fill="#ffd24d"/>
+          <circle class="bulb" cx="384" cy="32" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="464" cy="26" r="5.5" fill="#ffd24d"/>
+          <g class="lantern" transform="translate(36,24)">
+            <line x1="12" y1="-10" x2="12" y2="8" stroke="#3c2a21" stroke-width="1.5"/>
+            <rect x="4" y="8" width="16" height="24" rx="3" fill="#ffcf63" stroke="#3c2a21" stroke-width="1.6"/>
+            <path d="M2,8 L12,1 L22,8 Z" fill="#3c2a21"/>
+          </g>
+          <g class="lantern right" transform="translate(480,22)">
+            <line x1="12" y1="-10" x2="12" y2="8" stroke="#3c2a21" stroke-width="1.5"/>
+            <rect x="4" y="8" width="16" height="24" rx="3" fill="#ffcf63" stroke="#3c2a21" stroke-width="1.6"/>
+            <path d="M2,8 L12,1 L22,8 Z" fill="#3c2a21"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="page-body">
+        <div class="bhangra-wrap rv d1">
+          <img class="scene-art" src="assets/p3-bhangra.jpg" alt="Punjabi couple dancing Bhangra and Giddha" />
+        </div>
+
+        <p class="body-copy rv d2">
+          Your gracious presence will make this<br/>
+          celebration truly special.
+        </p>
+
+        <p class="from-label rv d3">From :</p>
+
+        <h2 class="hosts-script rv d4">
+          Dr Navreet Singh &amp;<br/>
+          Dr Navneet
+        </h2>
+      </div>
+
+      <div class="scene-art-wrap rv d4">
+        <div class="art-fade-top"></div>
+        <img class="scene-art bounce-art" src="assets/p2-parents.jpg" alt="Dr. Navreet Singh and Dr. Navneet with baby Avitaj" />
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4 ==================== -->
+    <section class="card-page" id="page4">
+      <div class="lights-header" aria-hidden="true">
+        <svg class="lights-svg" viewBox="0 0 540 92" preserveAspectRatio="none">
+          <path d="M0,14 Q135,54 270,18 T540,14" fill="none" stroke="#3c2a21" stroke-width="1.6"/>
+          <circle class="bulb" cx="72" cy="34" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="148" cy="36" r="5.5" fill="#ffd24d"/>
+          <circle class="bulb" cx="224" cy="24" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="304" cy="22" r="5.5" fill="#ffd24d"/>
+          <circle class="bulb" cx="384" cy="32" r="5" fill="#ffe17d"/>
+          <circle class="bulb" cx="464" cy="26" r="5.5" fill="#ffd24d"/>
+          <g class="lantern" transform="translate(36,24)">
+            <line x1="12" y1="-10" x2="12" y2="8" stroke="#3c2a21" stroke-width="1.5"/>
+            <rect x="4" y="8" width="16" height="24" rx="3" fill="#ffcf63" stroke="#3c2a21" stroke-width="1.6"/>
+            <path d="M2,8 L12,1 L22,8 Z" fill="#3c2a21"/>
+          </g>
+          <g class="lantern right" transform="translate(480,22)">
+            <line x1="12" y1="-10" x2="12" y2="8" stroke="#3c2a21" stroke-width="1.5"/>
+            <rect x="4" y="8" width="16" height="24" rx="3" fill="#ffcf63" stroke="#3c2a21" stroke-width="1.6"/>
+            <path d="M2,8 L12,1 L22,8 Z" fill="#3c2a21"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="page-body">
+        <div class="happy-lohri-badge rv d1">
+          <svg class="dhol-o" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <ellipse cx="32" cy="34" rx="18" ry="14" transform="rotate(-12 32 34)" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
+            <path d="M18,28 L26,44 M28,25 L36,43 M38,24 L46,41" stroke="#fef08a" stroke-width="2"/>
+            <circle cx="42" cy="18" r="9" fill="#0d9488"/>
+          </svg>
+          <span class="happy-script">Happy</span>
+          <span class="lohri-orange">LOHRI</span>
+        </div>
+
+        <div class="gurmukhi-block">
+          <p class="gurmukhi-line rv d2">ਸਾਡੇ ਘਰ ਖੁਸ਼ੀਆਂ ਦੀ ਲੋਹੜੀ ਆਈ ਹੈ,</p>
+          <p class="gurmukhi-hero rv d3">ਕਾਕਾ ਅਵਿਤਾਜ ਸਿੰਘ</p>
+          <p class="gurmukhi-line rv d3">ਦੀ ਪਹਿਲੀ ਲੋਹੜੀ ਮਨਾਈ ਜਾ ਰਹੀ ਹੈ।</p>
+          <p class="gurmukhi-line rv d4">ਇਸ ਪਿਆਰੇ ਮੌਕੇ ਤੇ ਤੁਹਾਡੀ ਹਾਜ਼ਰੀ ਨਾਲ ਰੌਣਕ ਵਧਾਓ ਜੀ।</p>
+          <p class="gurmukhi-wish rv d5">🔥🌾 ਲੋਹੜੀ ਦੀਆਂ ਲੱਖ ਲੱਖ ਵਧਾਈਆਂ 🌾🔥</p>
+        </div>
+
+        <svg class="bunting-svg rv d4" viewBox="0 0 420 22" fill="none" aria-hidden="true">
+          <polygon points="10,0 26,0 18,18" fill="#ec4899"/>
+          <polygon points="34,0 50,0 42,18" fill="#14b8a6"/>
+          <polygon points="58,0 74,0 66,18" fill="#f59e0b"/>
+          <polygon points="82,0 98,0 90,18" fill="#3b82f6"/>
+          <polygon points="106,0 122,0 114,18" fill="#ec4899"/>
+          <polygon points="130,0 146,0 138,18" fill="#14b8a6"/>
+          <polygon points="274,0 290,0 282,18" fill="#f59e0b"/>
+          <polygon points="298,0 314,0 306,18" fill="#3b82f6"/>
+          <polygon points="322,0 338,0 330,18" fill="#ec4899"/>
+          <polygon points="346,0 362,0 354,18" fill="#14b8a6"/>
+          <polygon points="370,0 386,0 378,18" fill="#f59e0b"/>
+          <polygon points="394,0 410,0 402,18" fill="#ef4444"/>
+        </svg>
+      </div>
+
+      <div class="scene-art-wrap rv d4">
+        <div class="art-fade-top"></div>
+        <img class="scene-art bounce-art" src="assets/p4-truck.jpg" alt="Festive Happy Lohri Punjabi truck and dancers" />
+      </div>
+    </section>
+
+  </main>
 
   <!-- FIXED CORNER CONTROLS -->
   <button class="corner-btn" id="musicBtn" type="button">Pause</button>
@@ -919,11 +1052,13 @@
     (() => {
       const stage = document.getElementById('stage');
       const openBtn = document.getElementById('openBtn');
-      const scene = document.getElementById('scene');
+      const inviteShell = document.getElementById('inviteShell');
       const fireCanvas = document.getElementById('lohriFire');
       const inwardCanvas = document.getElementById('inwardFlames');
       const petalsCanvas = document.getElementById('petals');
-      const scrollHint = document.getElementById('scrollHint');
+      const pageDots = document.getElementById('pageDots');
+      const dots = Array.from(document.querySelectorAll('.page-dot'));
+      const pages = Array.from(document.querySelectorAll('.card-page'));
       const musicBtn = document.getElementById('musicBtn');
       const replayBtn = document.getElementById('replayBtn');
 
@@ -1089,7 +1224,6 @@
         function tick(now) {
           const p = Math.min((now - startTime) / duration, 1);
           const easeIn = p * p * (3 - 2 * p);
-
           iCtx.clearRect(0, 0, w, h);
 
           const coreRadius = 24 + easeIn * 140;
@@ -1146,25 +1280,11 @@
       let loopTimer = null;
       let stepIdx = 0;
 
-      // "Sundar Mundriye Ho" style Punjabi folk phrase in D major / Bilawal-Khamaj feel
       const melodySteps = [
-        // [freqHz, dholType]  dhol: 'B' = bass dagga, 'T' = treble tilli, 'BT' = both, '' = rest
-        [587.33, 'B'],   // Sun-
-        [587.33, 'T'],   // dar
-        [659.25, ''],    // mun-
-        [587.33, 'T'],   // dri-
-        [523.25, 'B'],   // ye
-        [587.33, ''],    // ho!
-        [440.00, 'T'],   // (echo)
-        [0,      'B'],
-        [587.33, 'B'],   // Te-
-        [659.25, 'T'],   // ra
-        [739.99, ''],    // kaun
-        [659.25, 'T'],   // vi-
-        [587.33, 'B'],   // cha-
-        [523.25, ''],    // ra
-        [440.00, 'BT'],  // ho!
-        [0,      'T']
+        [587.33, 'B'], [587.33, 'T'], [659.25, ''], [587.33, 'T'],
+        [523.25, 'B'], [587.33, ''], [440.00, 'T'], [0, 'B'],
+        [587.33, 'B'], [659.25, 'T'], [739.99, ''], [659.25, 'T'],
+        [587.33, 'B'], [523.25, ''], [440.00, 'BT'], [0, 'T']
       ];
 
       function playDhol(type, now) {
@@ -1202,8 +1322,6 @@
         const osc = audioCtx.createOscillator();
         const osc2 = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-
-        // Warm tumbi + bansuri blend
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, now);
         osc2.type = 'sine';
@@ -1270,17 +1388,18 @@
 
         startInwardFlames(() => {
           stage.classList.add('converged');
-          scene.classList.add('revealed');
+          inviteShell.classList.add('revealed');
           petalsCanvas.classList.add('active');
 
           setTimeout(() => {
             stage.classList.add('is-done');
             document.body.classList.remove('is-locked');
-            scene.classList.add('text-in');
+            pageDots.classList.add('visible');
             musicBtn.classList.add('visible');
             replayBtn.classList.add('visible');
             isOpening = false;
             isOpened = true;
+            document.querySelectorAll('#page1 .rv').forEach((el) => el.classList.add('in'));
           }, 550);
         });
       }
@@ -1293,11 +1412,12 @@
         toggleMusic(false);
         document.body.classList.add('is-locked');
         stage.classList.remove('opening', 'converged', 'is-done');
-        scene.classList.remove('revealed', 'text-in');
+        inviteShell.classList.remove('revealed');
         petalsCanvas.classList.remove('active');
-        scrollHint.classList.remove('hidden');
+        pageDots.classList.remove('visible');
         musicBtn.classList.remove('visible');
         replayBtn.classList.remove('visible');
+        document.querySelectorAll('.rv').forEach((el) => el.classList.remove('in'));
       }
 
       openBtn.addEventListener('click', openInvitation);
@@ -1320,20 +1440,20 @@
       window.addEventListener('resize', resizePetals);
 
       const petalColors = [
-        'rgba(255, 195, 90, 0.62)',
-        'rgba(255, 145, 55, 0.55)',
-        'rgba(248, 231, 204, 0.5)',
-        'rgba(210, 65, 75, 0.45)'
+        'rgba(245, 158, 11, 0.45)',
+        'rgba(234, 88, 12, 0.35)',
+        'rgba(217, 119, 6, 0.4)',
+        'rgba(225, 29, 72, 0.28)'
       ];
 
-      for (let i = 0; i < 36; i++) {
+      for (let i = 0; i < 32; i++) {
         const isEmber = i % 2 === 0;
         particles.push({
           x: Math.random() * pW,
           y: Math.random() * pH,
-          vx: (Math.random() - 0.5) * 0.55,
-          vy: isEmber ? -(0.35 + Math.random() * 0.55) : (0.45 + Math.random() * 0.7),
-          size: isEmber ? (1.5 + Math.random() * 2.2) : (3.5 + Math.random() * 4.5),
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: isEmber ? -(0.35 + Math.random() * 0.5) : (0.45 + Math.random() * 0.65),
+          size: isEmber ? (1.6 + Math.random() * 2) : (3.5 + Math.random() * 4),
           rot: Math.random() * Math.PI * 2,
           vRot: (Math.random() - 0.5) * 0.03,
           color: petalColors[i % petalColors.length],
@@ -1374,26 +1494,7 @@
       requestAnimationFrame(renderPetals);
 
       /* ==========================================
-         6. LIVE COUNTDOWN TO 8 JAN 2027, 6:00 PM IST
-         ========================================== */
-      const targetTime = new Date('2027-01-08T18:00:00+05:30').getTime();
-      const elDays = document.getElementById('cd-days');
-      const elHours = document.getElementById('cd-hours');
-      const elMins = document.getElementById('cd-mins');
-      const elSecs = document.getElementById('cd-secs');
-
-      function updateCountdown() {
-        const diff = Math.max(0, targetTime - Date.now());
-        elDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-        elHours.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-        elMins.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-        elSecs.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-      }
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      /* ==========================================
-         7. SCROLL REVEAL
+         6. SCROLL REVEAL & PAGE DOTS
          ========================================== */
       const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
@@ -1403,12 +1504,26 @@
 
       document.querySelectorAll('.rv').forEach((el) => observer.observe(el));
 
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 40) scrollHint.classList.add('hidden');
-      }, { passive: true });
+      const pageObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            dots.forEach((d) => d.classList.toggle('active', d.dataset.target === id));
+          }
+        }
+      }, { threshold: 0.45 });
+
+      pages.forEach((p) => pageObserver.observe(p));
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const target = document.getElementById(dot.dataset.target);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
 
       /* ==========================================
-         8. SAVE TO CALENDAR (.ICS DOWNLOAD)
+         7. SAVE TO CALENDAR (.ICS DOWNLOAD)
          ========================================== */
       function downloadICS() {
         const ics = [
@@ -1417,12 +1532,12 @@
           'PRODID:-//Avitaj Singh First Lohri//Invite//EN',
           'BEGIN:VEVENT',
           'UID:avitaj-first-lohri-20270108@invite',
-          'DTSTAMP:20261210T060000Z',
+          'DTSTAMP:20261213T140000Z',
           'DTSTART:20270108T123000Z',
           'DTEND:20270108T173000Z',
           'SUMMARY:Avitaj Singh’s First Lohri (Ambreen’s little brother)',
-          'DESCRIPTION:Dr. Navreet Singh & Dr. Navneet warmly invite you to celebrate Avitaj Singh’s First Lohri! 6:00 PM onwards at Ureka Resort, Faridkot.',
-          'LOCATION:Ureka Resort, Faridkot',
+          'DESCRIPTION:Dr. Navreet Singh & Dr. Navneet joyfully invite you to celebrate the First Lohri of Avitaj Singh! Friday, 8th January 2027, 6 PM onwards at Eureka Resort, Faridkot, Punjab.',
+          'LOCATION:Eureka Resort, Faridkot, Punjab',
           'END:VEVENT',
           'END:VCALENDAR'
         ].join('\r\n');
