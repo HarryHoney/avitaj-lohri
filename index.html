@@ -165,6 +165,7 @@
       border: none;
       background: transparent;
       cursor: pointer;
+      touch-action: manipulation;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -252,12 +253,14 @@
       position: relative;
       width: 100%;
       background: var(--cream-bg);
-      clip-path: circle(0% at 50% 50%);
-      transition: clip-path 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .invite-shell.revealed {
-      clip-path: circle(160% at 50% 50%);
+      opacity: 1;
+      transform: none;
     }
 
     .card-page {
@@ -1100,6 +1103,20 @@
         });
       }
 
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
       function drawFlameTongue(ctx, cx, baseY, width, height, sway, colorTop, colorBot) {
         const grad = ctx.createLinearGradient(cx, baseY - height, cx, baseY);
         grad.addColorStop(0, colorTop);
@@ -1146,8 +1163,7 @@
             logGrad.addColorStop(0.5, '#591b11');
             logGrad.addColorStop(1, '#2c0b09');
             fCtx.fillStyle = logGrad;
-            fCtx.beginPath();
-            fCtx.roundRect(-fW * 0.21, -6, fW * 0.42, 12, 6);
+            drawRoundedRect(fCtx, -fW * 0.21, -6, fW * 0.42, 12, 6);
             fCtx.fill();
             fCtx.strokeStyle = 'rgba(255, 150, 55, 0.65)';
             fCtx.lineWidth = 1.2;
@@ -1308,7 +1324,10 @@
         stage.classList.add('opening');
         toggleMusic(true);
 
-        startInwardFlames(() => {
+        let completed = false;
+        const finishReveal = () => {
+          if (completed) return;
+          completed = true;
           stage.classList.add('converged');
           inviteShell.classList.add('revealed');
           petalsCanvas.classList.add('active');
@@ -1323,11 +1342,14 @@
             isOpened = true;
             document.querySelectorAll('#page1 .rv').forEach((el) => el.classList.add('in'));
           }, 550);
-        });
+        };
+
+        startInwardFlames(finishReveal);
+        setTimeout(finishReveal, 1350);
       }
 
       function replayInvitation() {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        window.scrollTo(0, 0);
         isOpening = false;
         isOpened = false;
         fireIntensity = 1;
@@ -1426,6 +1448,15 @@
       }, { threshold: 0.14 });
 
       document.querySelectorAll('.rv').forEach((el) => observer.observe(el));
+
+      function revealVisibleFallback() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        document.querySelectorAll('.rv:not(.in)').forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.95) el.classList.add('in');
+        });
+      }
+      window.addEventListener('scroll', revealVisibleFallback, { passive: true });
 
       const pageObserver = new IntersectionObserver((entries) => {
         for (const entry of entries) {
