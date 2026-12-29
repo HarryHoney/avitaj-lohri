@@ -848,7 +848,7 @@
 
       <div class="scene-art-wrap rv d4">
         <div class="art-fade-top"></div>
-        <img class="scene-art bounce-art" src="assets/p1-baby.jpg" alt="Baby Avitaj Singh dancing with dhol players" />
+        <img class="scene-art bounce-art" src="assets/p1-baby.jpg" decoding="async" alt="Baby Avitaj Singh dancing with dhol players" />
       </div>
     </section>
 
@@ -931,7 +931,7 @@
 
       <div class="scene-art-wrap rv d4">
         <div class="art-fade-top"></div>
-        <img class="scene-art bounce-art" src="assets/p2-parents.jpg" alt="Parents cradling baby Avitaj Singh" />
+        <img class="scene-art bounce-art" src="assets/p2-parents.jpg" decoding="async" alt="Parents cradling baby Avitaj Singh" />
       </div>
     </section>
 
@@ -961,7 +961,7 @@
 
       <div class="page-body">
         <div class="bhangra-wrap rv d1">
-          <img class="scene-art" src="assets/p3-bhangra.jpg" alt="Punjabi couple dancing Bhangra and Giddha" />
+          <img class="scene-art" src="assets/p3-bhangra.jpg" loading="lazy" decoding="async" alt="Punjabi couple dancing Bhangra and Giddha" />
         </div>
 
         <p class="body-copy rv d2">
@@ -979,7 +979,7 @@
 
       <div class="scene-art-wrap rv d4">
         <div class="art-fade-top"></div>
-        <img class="scene-art bounce-art" src="assets/p2-parents.jpg" alt="Dr. Navreet Singh and Dr. Navneet with baby Avitaj" />
+        <img class="scene-art bounce-art" src="assets/p2-parents.jpg" loading="lazy" decoding="async" alt="Dr. Navreet Singh and Dr. Navneet with baby Avitaj" />
       </div>
     </section>
 
@@ -1044,7 +1044,7 @@
 
       <div class="scene-art-wrap rv d4">
         <div class="art-fade-top"></div>
-        <img class="scene-art bounce-art" src="assets/p4-truck.jpg" alt="Festive Happy Lohri Punjabi truck and dancers" />
+        <img class="scene-art bounce-art" src="assets/p4-truck.jpg" loading="lazy" decoding="async" alt="Festive Happy Lohri Punjabi truck and dancers" />
       </div>
     </section>
 
@@ -1053,7 +1053,7 @@
   <!-- FIXED CORNER CONTROLS -->
   <button class="corner-btn" id="musicBtn" type="button">Pause</button>
   <button class="corner-btn" id="replayBtn" type="button">Replay</button>
-  <audio id="bgMusic" src="assets/lohri-song.mp3" loop preload="auto"></audio>
+  <audio id="bgMusic" src="assets/lohri-song.mp3" loop preload="none"></audio>
 
   <script>
     (() => {
@@ -1199,8 +1199,8 @@
             fCtx.arc(sp.x * fW, sp.y * fH, sp.r, 0, Math.PI * 2);
             fCtx.fill();
           }
+          requestAnimationFrame(renderFire);
         }
-        requestAnimationFrame(renderFire);
       }
       requestAnimationFrame(renderFire);
 
@@ -1225,21 +1225,21 @@
         inwardParticles = [];
 
         const palette = ['#ffcb6b', '#ff9d3b', '#ff6e30', '#ffe8a3', '#e3b86a'];
-        for (let i = 0; i < 92; i++) {
-          const angle = (Math.PI * 2 * i) / 92 + (Math.random() - 0.5) * 0.25;
+        for (let i = 0; i < 48; i++) {
+          const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.25;
           const dist = maxR * (0.65 + Math.random() * 0.45);
           inwardParticles.push({
             angle,
             startDist: dist,
             spin: (Math.random() - 0.5) * 0.03,
             speed: 0.018 + Math.random() * 0.016,
-            size: 10 + Math.random() * 22,
+            size: 10 + Math.random() * 20,
             color: palette[i % palette.length]
           });
         }
 
         const startTime = performance.now();
-        const duration = 1150;
+        const duration = 950;
 
         function tick(now) {
           const p = Math.min((now - startTime) / duration, 1);
@@ -1263,23 +1263,20 @@
             const x = cx + Math.cos(a) * r;
             const y = cy + Math.sin(a) * r;
 
-            const tailR = Math.min(pt.startDist, r + pt.size * 2.6);
+            const tailR = Math.min(pt.startDist, r + pt.size * 2.5);
             const tx = cx + Math.cos(a - pt.spin * 0.8) * tailR;
             const ty = cy + Math.sin(a - pt.spin * 0.8) * tailR;
 
-            const grad = iCtx.createLinearGradient(tx, ty, x, y);
-            grad.addColorStop(0, 'rgba(255, 120, 30, 0)');
-            grad.addColorStop(0.5, pt.color);
-            grad.addColorStop(1, '#fff6d6');
-
-            iCtx.strokeStyle = grad;
-            iCtx.lineWidth = pt.size * 0.35 * (1 - localP * 0.45);
+            iCtx.strokeStyle = pt.color;
+            iCtx.globalAlpha = 0.85 * (1 - localP * 0.35);
+            iCtx.lineWidth = pt.size * 0.32 * (1 - localP * 0.45);
             iCtx.lineCap = 'round';
             iCtx.beginPath();
             iCtx.moveTo(tx, ty);
             iCtx.lineTo(x, y);
             iCtx.stroke();
           }
+          iCtx.globalAlpha = 1;
 
           if (p < 1) {
             requestAnimationFrame(tick);
@@ -1331,6 +1328,10 @@
           stage.classList.add('converged');
           inviteShell.classList.add('revealed');
           petalsCanvas.classList.add('active');
+          if (!petalsRunning) {
+            petalsRunning = true;
+            requestAnimationFrame(renderPetals);
+          }
 
           setTimeout(() => {
             stage.classList.add('is-done');
@@ -1341,17 +1342,18 @@
             isOpening = false;
             isOpened = true;
             document.querySelectorAll('#page1 .rv').forEach((el) => el.classList.add('in'));
-          }, 550);
+          }, 400);
         };
 
         startInwardFlames(finishReveal);
-        setTimeout(finishReveal, 1350);
+        setTimeout(finishReveal, 1100);
       }
 
       function replayInvitation() {
         window.scrollTo(0, 0);
         isOpening = false;
         isOpened = false;
+        petalsRunning = false;
         fireIntensity = 1;
         toggleMusic(false);
         bgMusic.currentTime = 0;
@@ -1363,6 +1365,7 @@
         musicBtn.classList.remove('visible');
         replayBtn.classList.remove('visible');
         document.querySelectorAll('.rv').forEach((el) => el.classList.remove('in'));
+        requestAnimationFrame(renderFire);
       }
 
       openBtn.addEventListener('click', openInvitation);
@@ -1373,6 +1376,7 @@
          ========================================== */
       const pCtx = petalsCanvas.getContext('2d');
       let pW = 0, pH = 0;
+      let petalsRunning = false;
       const particles = [];
 
       function resizePetals() {
@@ -1407,6 +1411,7 @@
       }
 
       function renderPetals() {
+        if (!petalsRunning) return;
         pCtx.clearRect(0, 0, pW, pH);
         for (const p of particles) {
           p.x += p.vx + Math.sin(p.y * 0.015) * 0.35;
@@ -1436,7 +1441,6 @@
         }
         requestAnimationFrame(renderPetals);
       }
-      requestAnimationFrame(renderPetals);
 
       /* ==========================================
          6. SCROLL REVEAL & PAGE DOTS
